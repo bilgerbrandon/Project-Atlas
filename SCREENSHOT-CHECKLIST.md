@@ -4,7 +4,7 @@ Place screenshots in the `Photos` folder belonging to the relevant phase.
 
 ## Storage Milestone
 
-Destination: `docs/06-Storage/Photos/`
+Destination: `Documents/06-Storage/Photos/`
 
 - [ ] `01-mediasonic-front-panel.jpg`
 - [ ] `02-hidden-confirmation-button.jpg`
@@ -16,7 +16,7 @@ Destination: `docs/06-Storage/Photos/`
 
 ## Proxmox Milestone
 
-Destination: `docs/04-Proxmox/Photos/`
+Destination: `Documents/04-Proxmox/Photos/`
 
 - [ ] `01-proxmox-node-summary.png`
 - [ ] `02-system-disk-layout.png`
@@ -26,7 +26,7 @@ Destination: `docs/04-Proxmox/Photos/`
 
 ## Docker Milestone
 
-Destination: `docs/05-Docker/Photos/`
+Destination: `Documents/05-Docker/Photos/`
 
 - [ ] `01-system-update.png`
 - [ ] `02-tools-installed.png`
@@ -42,7 +42,7 @@ Destination: `docs/05-Docker/Photos/`
 
 ## Hardware and Rack
 
-Destination: `docs/02-Hardware/Photos/`
+Destination: `Documents/02-Hardware/Photos/`
 
 - [ ] `01-rack-before-build.jpg`
 - [ ] `02-primary-proxmox-host.jpg`
@@ -51,3 +51,13 @@ Destination: `docs/02-Hardware/Photos/`
 - [ ] `05-deskpi-rackmate-t2.jpg`
 - [ ] `06-final-rack-front.jpg`
 - [ ] `07-final-rack-rear.jpg`
+
+## Dedicated TrueNAS build and migration
+
+Destination: `Documents/06-Storage/Photos/`
+
+- [ ] `08-truenas-8-bay-build.jpg`: enclosure and drive bays with the drives installed.
+- [ ] `09-truenas-raidz2-pool-health.png`: main pool online and RAIDZ2 layout visible. Hide disk serials and UUIDs.
+- [ ] `10-proxmox-nfs-backup-check.png`: NFS storage active and the create/delete test passed. Hide IPs and host-specific identifiers.
+- [ ] `11-truenas-drive-temperature-before-after.png`: cooldown readings with timestamps and all drives visible. Hide device serials and unrelated dashboard content.
+- [ ] `12-immich-isolated-restore-check.png`: restored guest responding and local files present. Hide account names, library content, and secrets.

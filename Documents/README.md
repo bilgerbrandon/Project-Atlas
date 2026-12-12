@@ -9,7 +9,7 @@ Start with the [portfolio overview](https://github.com/bilgerbrandon/Project-Atl
 | Networking | [Network design](03-Network/README.md) · [VLAN plan](03-Network/VLANs.md) |
 | Virtualization | [Proxmox host](04-Proxmox/README.md) · [Ubuntu VM](04-Proxmox/Virtual-Machines.md) |
 | Containers | [Docker platform and verification](05-Docker/README.md) |
-| Storage | [RAID initialization](06-Storage/README.md) · [Mount and VM recovery](06-Storage/Storage-Recovery.md) |
+| Storage | [TrueNAS build and migration](06-Storage/TrueNAS-Build-and-Migration.md) · [Original USB RAID build](06-Storage/README.md) · [Mount and VM recovery](06-Storage/Storage-Recovery.md) |
 | Media | [Deployed media stack](07-Media-Stack/README.md) · [Troubleshooting](07-Media-Stack/Troubleshooting.md) |
 | Monitoring | [Planned monitoring and security](08-Monitoring/README.md) |
 | Rack fabrication | [Additive manufacturing](09-Additive-Manufacturing/README.md) |

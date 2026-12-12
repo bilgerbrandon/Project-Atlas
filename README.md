@@ -4,24 +4,25 @@
 
 # Project Atlas
 
-I built and documented a Proxmox homelab that runs Docker services in an Ubuntu VM, uses shared storage for a Jellyfin media stack, and supports remote administration over Tailscale and SSH. This portfolio shows the build, the failures I ran into, and the checks I used to confirm recovery.
+I built and documented a Proxmox homelab that runs Docker services in an Ubuntu VM, uses a dedicated TrueNAS server for Jellyfin media, Immich storage, and backups, and supports remote administration over Tailscale and SSH. This portfolio shows the build, the failures I ran into, and the checks I used to confirm recovery.
 
 **Brandon Bilger · Personal infrastructure lab**
 
-[Architecture](#architecture) · [Troubleshooting case studies](#what-broke-and-how-i-fixed-it) · [Runbooks and evidence](#runbooks-and-evidence)
+[Dedicated TrueNAS build and migration](Documents/06-Storage/TrueNAS-Build-and-Migration.md) · [Architecture](#architecture) · [Troubleshooting case studies](#what-broke-and-how-i-fixed-it) · [Runbooks and evidence](#runbooks-and-evidence)
 
 ## What I built and verified
 
 | Area | Implementation | Verification |
 | --- | --- | --- |
 | Virtualization | Installed Proxmox VE on a Dell OptiPlex micro PC and created an Ubuntu Server VM for Docker workloads. | Checked VM networking and confirmed the guest started after its storage dependency was restored. |
-| Storage | Initialized a four-drive hardware RAID 5 array, created ext4 directory storage in Proxmox, and shared a directory with the VM via VirtIOFS. | Linux reported 10.92 TiB at the enclosure layer; Proxmox reported the directory storage active after recovery. |
+| Dedicated NAS | Built an eight-bay TrueNAS server with six WD Red drives in RAIDZ2. Migrated storage to NFS while keeping the Docker VM's share path. | Verified the pool and NFS mounts, tested a backup export write, and checked media playback after cutover. [Build and migration](Documents/06-Storage/TrueNAS-Build-and-Migration.md) |
+| Original storage | Initialized a four-drive hardware RAID 5 array, created ext4 directory storage in Proxmox, and shared a directory with the VM via VirtIOFS. | Linux reported 10.92 TiB at the enclosure layer; Proxmox reported the directory storage active after recovery. |
 | Containers | Deployed Docker management tools (Portainer, Homepage, and Dozzle) and a Compose-based media stack headed by Jellyfin. | Checked the Docker service and container state; configured Jellyfin libraries and a consistent data path across the media services. |
 | Remote administration | Set up Tailscale, SSH, and VS Code Remote SSH for day-to-day management. | Verified VS Code Remote SSH into the Ubuntu VM. |
 
 ## Architecture
 
-This diagram shows the documented Sprint 2 deployment. It is a build snapshot, not a live inventory.
+This diagram shows the original Sprint 2 deployment. The [TrueNAS case study](Documents/06-Storage/TrueNAS-Build-and-Migration.md) shows the later design with dedicated network storage.
 
 ```mermaid
 flowchart LR
@@ -59,6 +60,6 @@ flowchart LR
 | [Sprint 1 retrospective](Documents/10-Lessons-Learned/Sprint-01.md) · [Project journal](PROJECT-JOURNAL.md) | Decisions, setbacks, and changes over time |
 | [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) | Planning history and completed changes. The changelog records Sprint 2 work beyond the original roadmap snapshot. |
 
-**Scope:** This is a personal lab. The documented Sprint 2 milestone does not establish production availability, tested disaster recovery, or deployment of the proposed monitoring and VLAN work.
+**Scope:** This is a personal lab. The NAS case study shows a tested VM restore and storage checks, not full disaster recovery or production availability.
 
 [Documentation index](Documents/README.md) · [Documentation standard](DOCUMENTATION-STANDARD.md) · [Security policy](SECURITY.md) · [MIT license](LICENSE)

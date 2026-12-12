@@ -6,6 +6,8 @@ All notable changes to Project Atlas are documented here.
 
 ### Added
 
+- [Dedicated TrueNAS build and migration](Documents/06-Storage/TrueNAS-Build-and-Migration.md), including the storage cutover, backup verification, and cooling fix.
+
 - Branded Project Atlas SVG banner
 - Employer-focused README landing page
 - Documentation index and phase navigation

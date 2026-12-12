@@ -13,7 +13,9 @@ nav:
   - Networking: 03-Network/README.md
   - Proxmox: 04-Proxmox/README.md
   - Docker: 05-Docker/README.md
-  - Storage: 06-Storage/README.md
+  - Storage:
+      - TrueNAS build and migration: 06-Storage/TrueNAS-Build-and-Migration.md
+      - Original USB RAID storage: 06-Storage/README.md
   - Media stack: 07-Media-Stack/README.md
   - Monitoring: 08-Monitoring/README.md
   - Rack fabrication: 09-Additive-Manufacturing/README.md

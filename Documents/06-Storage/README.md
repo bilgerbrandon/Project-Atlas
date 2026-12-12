@@ -1,4 +1,6 @@
-# Phase 06 — Storage
+# Phase 06 — Original USB RAID Storage
+
+This page documents the original direct-attached RAID enclosure. For the setup that replaced it, see the [dedicated TrueNAS build and migration](TrueNAS-Build-and-Migration.md).
 
 ## Purpose
 
