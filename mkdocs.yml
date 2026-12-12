@@ -1,27 +1,23 @@
 site_name: Project Atlas
-site_description: Enterprise homelab and infrastructure portfolio
+site_description: Personal infrastructure lab, runbooks, and troubleshooting
 site_author: Brandon Bilger
-repo_name: Project-Atlas
+repo_url: https://github.com/bilgerbrandon/Project-Atlas
+repo_name: bilgerbrandon/Project-Atlas
+docs_dir: Documents
 theme:
   name: readthedocs
 nav:
-  - Home: README.md
-  - Documentation:
-      - Overview: docs/README.md
-      - Planning: docs/01-Planning/README.md
-      - Hardware: docs/02-Hardware/README.md
-      - Network: docs/03-Network/README.md
-      - Proxmox: docs/04-Proxmox/README.md
-      - Docker: docs/05-Docker/README.md
-      - Storage: docs/06-Storage/README.md
-      - Media Stack: docs/07-Media-Stack/README.md
-      - Monitoring: docs/08-Monitoring/README.md
-      - Additive Manufacturing: docs/09-Additive-Manufacturing/README.md
-      - Lessons Learned: docs/10-Lessons-Learned/README.md
-  - Roadmap: ROADMAP.md
-  - Backlog: BACKLOG.md
-  - Project Journal: PROJECT-JOURNAL.md
-  - Changelog: CHANGELOG.md
+  - Documentation index: README.md
+  - Planning: 01-Planning/README.md
+  - Hardware and rack: 02-Hardware/README.md
+  - Networking: 03-Network/README.md
+  - Proxmox: 04-Proxmox/README.md
+  - Docker: 05-Docker/README.md
+  - Storage: 06-Storage/README.md
+  - Media stack: 07-Media-Stack/README.md
+  - Monitoring: 08-Monitoring/README.md
+  - Rack fabrication: 09-Additive-Manufacturing/README.md
+  - Lessons learned: 10-Lessons-Learned/README.md
 markdown_extensions:
   - tables
   - fenced_code

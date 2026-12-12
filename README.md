@@ -1,206 +1,64 @@
 <p align="center">
-  <img src="assets/project-atlas-banner.svg" alt="Project Atlas enterprise homelab portfolio banner" width="100%">
+  <img src="assets/project-atlas-banner.svg" alt="Project Atlas: hands-on infrastructure homelab" width="100%">
 </p>
 
-<p align="center">
-  <strong>An enterprise-style homelab built, tested, troubleshot, and documented from the ground up.</strong>
-</p>
+# Project Atlas
 
-<p align="center">
-  <a href="ROADMAP.md"><img alt="Roadmap" src="https://img.shields.io/badge/roadmap-active-2563eb"></a>
-  <a href="PROJECT-JOURNAL.md"><img alt="Journal" src="https://img.shields.io/badge/project-journal-0f766e"></a>
-  <a href="docs/06-Storage/README.md"><img alt="Latest milestone" src="https://img.shields.io/badge/latest-RAID%205%20storage-7c3aed"></a>
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-gray"></a>
-</p>
+I built and documented a Proxmox homelab that runs Docker services in an Ubuntu VM, uses shared storage for a Jellyfin media stack, and supports remote administration over Tailscale and SSH. This portfolio shows the build, the failures I ran into, and the checks I used to confirm recovery.
 
----
+**Brandon Bilger · Personal infrastructure lab**
 
-## Overview
+[Architecture](#architecture) · [Troubleshooting case studies](#what-broke-and-how-i-fixed-it) · [Runbooks and evidence](#runbooks-and-evidence)
 
-**Project Atlas** is Brandon Bilger's hands-on infrastructure portfolio. It demonstrates practical experience with virtualization, Linux administration, networking, storage, containers, remote access, troubleshooting, monitoring, security, automation, and professional technical documentation.
+## What I built and verified
 
-The repository is designed for two audiences:
-
-- **Hiring managers:** a fast, visual overview of the systems built and skills demonstrated.
-- **Builders and learners:** reproducible documentation with implementation steps, verification, screenshots, and lessons learned.
-
-> The goal is not merely to show that the lab works. The goal is to demonstrate how it was planned, built, verified, repaired, and improved.
-
----
-
-## Current Build Status
-
-| Area | Status | Evidence |
-|---|---:|---|
-| Planning and repository structure | ✅ Complete | [Planning](docs/01-Planning/README.md) |
-| Primary Proxmox host | ✅ Operational | [Proxmox](docs/04-Proxmox/README.md) |
-| Ubuntu Docker VM | ✅ Operational | [Virtual Machines](docs/04-Proxmox/Virtual-Machines.md) |
-| Docker management platform | ✅ Operational | [Docker](docs/05-Docker/README.md) |
-| Remote administration | ✅ Operational | Tailscale, SSH, VS Code Remote SSH |
-| 12 TB RAID 5 storage | ✅ Operational | [Storage case study](docs/06-Storage/README.md) |
-| Managed networking and VLANs | 🟡 In progress | [Network](docs/03-Network/README.md) |
-| RackMate T2 installation | 🟡 In progress | [Hardware](docs/02-Hardware/README.md) |
-| Media automation stack | ⚪ Planned | [Media Stack](docs/07-Media-Stack/README.md) |
-| Monitoring and Wazuh | ⚪ Planned | [Monitoring](docs/08-Monitoring/README.md) |
-| Three-node Proxmox environment | ⚪ Planned | [Roadmap](ROADMAP.md) |
-
----
+| Area | Implementation | Verification |
+| --- | --- | --- |
+| Virtualization | Installed Proxmox VE on a Dell OptiPlex micro PC and created an Ubuntu Server VM for Docker workloads. | Checked VM networking and confirmed the guest started after its storage dependency was restored. |
+| Storage | Initialized a four-drive hardware RAID 5 array, created ext4 directory storage in Proxmox, and shared a directory with the VM via VirtIOFS. | Linux reported 10.92 TiB at the enclosure layer; Proxmox reported the directory storage active after recovery. |
+| Containers | Deployed Docker management tools (Portainer, Homepage, and Dozzle) and a Compose-based media stack headed by Jellyfin. | Checked the Docker service and container state; configured Jellyfin libraries and a consistent data path across the media services. |
+| Remote administration | Set up Tailscale, SSH, and VS Code Remote SSH for day-to-day management. | Verified VS Code Remote SSH into the Ubuntu VM. |
 
 ## Architecture
 
+This diagram shows the documented Sprint 2 deployment. It is a build snapshot, not a live inventory.
+
 ```mermaid
-flowchart TD
-    ISP[Spectrum Gig Internet] --> Router[Home Router]
-    Router --> Switch[TP-Link TL-SG108E<br/>Managed Gigabit Switch]
-
-    Switch --> PVE[datto<br/>Primary Proxmox Host]
-    Switch -. planned .-> PVE2[OptiPlex 7070<br/>Secondary Node]
-    Switch -. planned .-> PVE3[OptiPlex 7040<br/>Lab Node]
-
-    PVE --> SYS[256 GB NVMe<br/>Proxmox System]
-    PVE --> VMS[2 TB NVMe<br/>VM Storage]
-    PVE --> RAID[4 × 4 TB Hardware RAID 5<br/>10.92 TiB usable]
-    PVE --> VM[ubuntu-docker VM]
-
-    VM --> Portainer
-    VM --> Homepage
-    VM --> Dozzle
-    VM --> Tailscale
-    VM -. next phase .-> Media[Jellyfin + *arr Stack]
-    VM -. future .-> Wazuh[Wazuh + Monitoring]
+flowchart LR
+    Admin["Admin workstation"] -->|"Tailscale / SSH"| Guest["Ubuntu Server VM"]
+    Host["Proxmox VE"] -->|"Hosts"| Guest
+    Storage["RAID 5 enclosure"] -->|"ext4 directory storage"| Host
+    Host -->|"VirtIOFS shared directory"| Guest
+    Guest --> Management["Portainer · Homepage · Dozzle"]
+    Guest --> Media["Jellyfin · media management services"]
 ```
 
----
+## What broke and how I fixed it
 
-## Featured Milestone: RAID 5 Recovery and Integration
+| What went wrong | What I changed | How I checked it |
+| --- | --- | --- |
+| I selected RAID 5 on the enclosure but hadn't committed the setting. The drive LEDs flashed red, and Linux saw a 0-byte disk. | Found the confirmation control for this hardware revision, applied the RAID mode, and restarted the enclosure. | Linux detected one 10.92 TiB device. I created the ext4 mount and checked that Proxmox reported it active. [Storage case study](Documents/06-Storage/README.md) |
+| I nearly ran a host disk operation from the Ubuntu guest. A warning about partitions in use made me stop. | Cancelled the operation and returned to the Proxmox host. I now confirm the hostname, device model, capacity, and mount state before touching a disk. | The shell prompt identified the wrong machine before I proceeded. [Troubleshooting log](Documents/10-Lessons-Learned/Troubleshooting.md) |
+| After a hardware move, the external storage disconnected. The VM wouldn't start because its VirtIOFS mapping depended on that mount. | Checked device identity and the filesystem UUID, corrected the mount configuration, and restored the shared directory. | Confirmed the Proxmox storage was active, the directory was accessible, and the VM could start. [Recovery notes](Documents/06-Storage/Storage-Recovery.md) |
+| Jellyfin couldn't see the media library because its Compose bind mount used a relative host path. | Replaced the relative source with the absolute path to the shared media directory and standardized the container-side path. | The Sprint 2 deployment notes record the volume mapping fix and configuration of the Jellyfin libraries. [Media troubleshooting](Documents/07-Media-Stack/Troubleshooting.md) · [Sprint 2 changelog](CHANGELOG.md#sprint-2--media-platform) |
 
-The Mediasonic ProRAID enclosure initially:
+## What worked well and what I'd improve
 
-- spun up all drives,
-- beeped and flashed red,
-- powered the drives down,
-- exposed a 0-byte disk over USB,
-- and showed no usable eSATA link.
+- **Check each layer before changing the next.** Device detection, the host mount, the VM share, and the Docker bind mount each have different failure modes. Checking them in order helped me narrow down where storage had gone missing.
+- **Use consistent container paths.** A shared data path made the relationship between the downloader, library managers, and Jellyfin easier to trace. I would validate the mount from inside each container before setting up its libraries.
+- **Treat storage as a startup dependency.** A host that boots without its external mount can still leave dependent VMs down. I would add a mount check and document a full cold-boot test.
+- **Test recovery separately from RAID.** RAID provided disk fault tolerance for this build. A separate backup and a tested restore are still needed to recover from deletion or enclosure failure.
 
-The issue was traced to an incomplete hardware RAID initialization process. A hidden confirmation button was required to commit the selected RAID mode. Once confirmed, Proxmox detected a single **10.92 TiB** device. The disk was initialized with GPT and added as ext4 directory storage at:
+## Runbooks and evidence
 
-```text
-/mnt/pve/media
-```
+| Start here | What you'll find |
+| --- | --- |
+| [Planning](Documents/01-Planning/README.md) · [Hardware inventory](Documents/02-Hardware/Hardware-Inventory.md) | Scope, platform choices, and hardware roles |
+| [Proxmox](Documents/04-Proxmox/README.md) · [Docker](Documents/05-Docker/README.md) | Host, VM, management services, and verification commands |
+| [Storage](Documents/06-Storage/README.md) · [Media deployment](Documents/07-Media-Stack/README.md) | Storage checks, service layout, and implementation notes |
+| [Sprint 1 retrospective](Documents/10-Lessons-Learned/Sprint-01.md) · [Project journal](PROJECT-JOURNAL.md) | Decisions, setbacks, and changes over time |
+| [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) | Planning history and completed changes. The changelog records Sprint 2 work beyond the original roadmap snapshot. |
 
-This milestone demonstrates hardware diagnosis, Linux storage validation, risk recognition, recovery, and documentation.
+**Scope:** This is a personal lab. The documented Sprint 2 milestone does not establish production availability, tested disaster recovery, or deployment of the proposed monitoring and VLAN work.
 
-[Read the complete storage case study →](docs/06-Storage/README.md)
-
----
-
-## Hardware Platform
-
-| Component | Specification | Role |
-|---|---|---|
-| Primary host | Datto / Dell OptiPlex 7000 Micro | Proxmox VE |
-| CPU | Intel Core i5-12500T | Virtualization |
-| Memory | 16 GB DDR5 | Current host memory |
-| System storage | 256 GB KIOXIA NVMe | Proxmox OS |
-| VM storage | 2 TB SK hynix PC801 NVMe | VM and container disks |
-| Bulk storage | Mediasonic HFR2-SU3S2 | Hardware RAID enclosure |
-| RAID disks | 4 × 4 TB HDD | 10.92 TiB RAID 5 |
-| Switch | TP-Link TL-SG108E | Managed gigabit networking |
-| Administration | MacBook Air M5, 16 GB | Primary management workstation |
-| Rack | DeskPi RackMate T2 | Compact infrastructure rack |
-| Fabrication | Bambu Lab P1S | Custom rack parts and accessories |
-
-[View the full hardware inventory →](docs/02-Hardware/Hardware-Inventory.md)
-
----
-
-## Deployed Technologies
-
-`Proxmox VE` · `Ubuntu Server` · `Docker CE` · `Portainer` · `Homepage` · `Dozzle` · `Tailscale` · `SSH` · `VS Code Remote SSH` · `LVM-Thin` · `ext4` · `Hardware RAID 5` · `GitHub`
-
----
-
-## Documentation
-
-| Phase | Focus | Status |
-|---:|---|---:|
-| 01 | [Planning and standards](docs/01-Planning/README.md) | ✅ |
-| 02 | [Hardware and rack](docs/02-Hardware/README.md) | 🟡 |
-| 03 | [Network design](docs/03-Network/README.md) | 🟡 |
-| 04 | [Proxmox virtualization](docs/04-Proxmox/README.md) | ✅ |
-| 05 | [Docker platform](docs/05-Docker/README.md) | ✅ |
-| 06 | [RAID and storage](docs/06-Storage/README.md) | ✅ |
-| 07 | [Media stack](docs/07-Media-Stack/README.md) | ⚪ |
-| 08 | [Monitoring and security](docs/08-Monitoring/README.md) | ⚪ |
-| 09 | [Additive manufacturing](docs/09-Additive-Manufacturing/README.md) | 🟡 |
-| 10 | [Lessons learned](docs/10-Lessons-Learned/README.md) | Ongoing |
-
----
-
-## Repository Map
-
-```text
-Project-Atlas/
-├── README.md
-├── ROADMAP.md
-├── BACKLOG.md
-├── PROJECT-JOURNAL.md
-├── CHANGELOG.md
-├── DOCUMENTATION-STANDARD.md
-├── SCREENSHOT-CHECKLIST.md
-├── docs/
-│   ├── 01-Planning/
-│   ├── 02-Hardware/
-│   ├── 03-Network/
-│   ├── 04-Proxmox/
-│   ├── 05-Docker/
-│   ├── 06-Storage/
-│   ├── 07-Media-Stack/
-│   ├── 08-Monitoring/
-│   ├── 09-Additive-Manufacturing/
-│   └── 10-Lessons-Learned/
-├── diagrams/
-├── templates/
-├── assets/
-└── .github/
-```
-
----
-
-## Project Workflow
-
-Each milestone follows the same professional workflow:
-
-1. Define the problem and goal.
-2. Record prerequisites and architecture.
-3. Implement one controlled change at a time.
-4. Verify the result with commands and screenshots.
-5. Document troubleshooting and lessons learned.
-6. Update the roadmap, journal, and changelog.
-7. Commit the milestone with a clear Git message.
-
-[Read the documentation standard →](DOCUMENTATION-STANDARD.md)
-
----
-
-## Project Management
-
-- [Roadmap](ROADMAP.md)
-- [Backlog](BACKLOG.md)
-- [Project Journal](PROJECT-JOURNAL.md)
-- [Changelog](CHANGELOG.md)
-- [Screenshot Checklist](SCREENSHOT-CHECKLIST.md)
-- [Contribution Guide](CONTRIBUTING.md)
-- [Security Policy](SECURITY.md)
-
----
-
-## Next Milestone
-
-The next infrastructure milestone is to safely present the RAID-backed storage to the Ubuntu Docker VM, establish the final directory and permissions model, and verify read/write performance before deploying the media stack.
-
----
-
-<p align="center">
-  <strong>Plan. Build. Document. Improve.</strong>
-</p>
+[Documentation index](Documents/README.md) · [Documentation standard](DOCUMENTATION-STANDARD.md) · [Security policy](SECURITY.md) · [MIT license](LICENSE)

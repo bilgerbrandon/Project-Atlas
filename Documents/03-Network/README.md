@@ -41,5 +41,4 @@ Tailscale currently provides encrypted remote access to the Ubuntu Docker VM and
 
 ---
 
-[← Return to Project Atlas](../../README.md) · [Documentation index](../README.md)
-
+[← Return to Project Atlas](https://github.com/bilgerbrandon/Project-Atlas/blob/main/README.md) · [Documentation index](../README.md)

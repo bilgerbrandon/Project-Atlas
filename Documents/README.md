@@ -1,10 +1,18 @@
-# Lessons Learned
+# Project Atlas Documentation
 
-Every sprint concludes with a review documenting:
+Start with the [portfolio overview](https://github.com/bilgerbrandon/Project-Atlas/blob/main/README.md) for the build summary, architecture, and troubleshooting case studies. Use this index to find the underlying implementation notes.
 
-- What was accomplished
-- Challenges encountered
-- Resolutions
-- Future improvements
+| Area | Documentation |
+| --- | --- |
+| Planning | [Scope and standards](01-Planning/README.md) · [Sprint 2 architecture](01-Planning/Atchitecture-Overview.md) |
+| Hardware | [Platform overview](02-Hardware/README.md) · [Inventory](02-Hardware/Hardware-Inventory.md) |
+| Networking | [Network design](03-Network/README.md) · [VLAN plan](03-Network/VLANs.md) |
+| Virtualization | [Proxmox host](04-Proxmox/README.md) · [Ubuntu VM](04-Proxmox/Virtual-Machines.md) |
+| Containers | [Docker platform and verification](05-Docker/README.md) |
+| Storage | [RAID initialization](06-Storage/README.md) · [Mount and VM recovery](06-Storage/Storage-Recovery.md) |
+| Media | [Deployed media stack](07-Media-Stack/README.md) · [Troubleshooting](07-Media-Stack/Troubleshooting.md) |
+| Monitoring | [Planned monitoring and security](08-Monitoring/README.md) |
+| Rack fabrication | [Additive manufacturing](09-Additive-Manufacturing/README.md) |
+| Retrospectives | [Lessons learned](10-Lessons-Learned/README.md) · [Sprint 1](10-Lessons-Learned/Sprint-01.md) |
 
-This creates a historical record of the project's growth.
+The [project journal](https://github.com/bilgerbrandon/Project-Atlas/blob/main/PROJECT-JOURNAL.md) records dated work and decisions. For milestones completed after the original [roadmap](https://github.com/bilgerbrandon/Project-Atlas/blob/main/ROADMAP.md) was written, see the [changelog](https://github.com/bilgerbrandon/Project-Atlas/blob/main/CHANGELOG.md).

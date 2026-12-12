@@ -43,5 +43,4 @@ docker network ls
 
 ---
 
-[← Return to Project Atlas](../../README.md) · [Documentation index](../README.md)
-
+[← Return to Project Atlas](https://github.com/bilgerbrandon/Project-Atlas/blob/main/README.md) · [Documentation index](../README.md)
