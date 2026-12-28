@@ -16,6 +16,7 @@ I built and documented a Proxmox homelab that runs Docker services in an Ubuntu 
 | --- | --- | --- |
 | Virtualization | Installed Proxmox VE on a Dell OptiPlex micro PC and created an Ubuntu Server VM for Docker workloads. | Checked VM networking and confirmed the guest started after its storage dependency was restored. |
 | Dedicated NAS | Built an eight-bay TrueNAS server with six WD Red drives in RAIDZ2. Migrated storage to NFS while keeping the Docker VM's share path. | Verified the pool and NFS mounts, tested a backup export write, and checked media playback after cutover. [Build and migration](Documents/06-Storage/TrueNAS-Build-and-Migration.md) |
+| Backup and surveillance capacity | Applied 400 GiB and 150 GiB quotas to the Immich and Proxmox backup datasets; created a 1,000 GiB camera dataset. | Confirmed all quotas and ONLINE pool health with zero read, write, and checksum errors. Camera recording integration is pending. [Quota runbook](Documents/06-Storage/TrueNAS-Backup-and-Surveillance-Quotas.md) |
 | Original storage | Initialized a four-drive hardware RAID 5 array, created ext4 directory storage in Proxmox, and shared a directory with the VM via VirtIOFS. | Linux reported 10.92 TiB at the enclosure layer; Proxmox reported the directory storage active after recovery. |
 | Containers | Deployed Docker management tools (Portainer, Homepage, and Dozzle) and a Compose-based media stack headed by Jellyfin. | Checked the Docker service and container state; configured Jellyfin libraries and a consistent data path across the media services. |
 | Remote administration | Set up Tailscale, SSH, and VS Code Remote SSH for day-to-day management. | Verified VS Code Remote SSH into the Ubuntu VM. |
@@ -43,6 +44,11 @@ flowchart LR
 | After a hardware move, the external storage disconnected. The VM wouldn't start because its VirtIOFS mapping depended on that mount. | Checked device identity and the filesystem UUID, corrected the mount configuration, and restored the shared directory. | Confirmed the Proxmox storage was active, the directory was accessible, and the VM could start. [Recovery notes](Documents/06-Storage/Storage-Recovery.md) |
 | Jellyfin couldn't see the media library because its Compose bind mount used a relative host path. | Replaced the relative source with the absolute path to the shared media directory and standardized the container-side path. | The Sprint 2 deployment notes record the volume mapping fix and configuration of the Jellyfin libraries. [Media troubleshooting](Documents/07-Media-Stack/Troubleshooting.md) · [Sprint 2 changelog](CHANGELOG.md#sprint-2--media-platform) |
 
+## In progress
+
+- Expand PoE networking and integrate camera recording with the dedicated TrueNAS dataset; validate retention, permissions, and playback before marking the surveillance service complete.
+- Prototype a 3D-printed tablet mount for a Home Assistant dashboard; fit-test printing has started, but final fit and installation are not yet verified.
+
 ## What worked well and what I'd improve
 
 - **Check each layer before changing the next.** Device detection, the host mount, the VM share, and the Docker bind mount each have different failure modes. Checking them in order helped me narrow down where storage had gone missing.
@@ -56,7 +62,7 @@ flowchart LR
 | --- | --- |
 | [Planning](Documents/01-Planning/README.md) · [Hardware inventory](Documents/02-Hardware/Hardware-Inventory.md) | Scope, platform choices, and hardware roles |
 | [Proxmox](Documents/04-Proxmox/README.md) · [Docker](Documents/05-Docker/README.md) | Host, VM, management services, and verification commands |
-| [Storage](Documents/06-Storage/README.md) · [Media deployment](Documents/07-Media-Stack/README.md) | Storage checks, service layout, and implementation notes |
+| [TrueNAS storage](Documents/06-Storage/TrueNAS-Build-and-Migration.md) · [Backup and camera quotas](Documents/06-Storage/TrueNAS-Backup-and-Surveillance-Quotas.md) · [Media deployment](Documents/07-Media-Stack/README.md) | Storage checks, service layout, and implementation notes |
 | [Sprint 1 retrospective](Documents/10-Lessons-Learned/Sprint-01.md) · [Project journal](PROJECT-JOURNAL.md) | Decisions, setbacks, and changes over time |
 | [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) | Planning history and completed changes. The changelog records Sprint 2 work beyond the original roadmap snapshot. |
 
