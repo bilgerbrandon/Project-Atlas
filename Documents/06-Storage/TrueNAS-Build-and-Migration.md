@@ -36,6 +36,12 @@ flowchart LR
 | Proxmox discovered the backup export but could not create its `dump` directory. | I corrected the root mapping on the dedicated backup export only, restricted it to the two authorized Proxmox hosts, and verified create/delete access. I did not broaden permissions on the media or Immich exports. |
 | The initial build did not have enough airflow across the drive bays. | I installed fans and tracked all eight drive sensors. In one observed cooldown, the dashboard average went from about **61°C to 33°C**, and the hottest reported drive went from **67°C to 35°C** in roughly half an hour. That shows a cooldown, not a sustained-load thermal test. |
 
+## Backup and surveillance capacity (December 2026)
+
+I configured quotas on the separate single-disk backup pool: 400 GiB for Immich backups, 150 GiB for Proxmox backups, and 1,000 GiB for future camera recordings. The pool and quota checks passed without reported errors. The main RAIDZ2 pool and existing backup mountpoints were unchanged. Camera recording and share integration are not yet configured.
+
+See the [backup and surveillance quota runbook](TrueNAS-Backup-and-Surveillance-Quotas.md) for the implementation, verification, and rollback plan.
+
 ## What I'd improve
 
 I would plan drive airflow before the first full-population run, then log temperatures during a scrub and large transfer. I would also add a checksum pass for important migrated data and test recovery of the VM and its separate application data together. The backup drive is in the same chassis, so I would retain a separate copy for a NAS-wide failure.
