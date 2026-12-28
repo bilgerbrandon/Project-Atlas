@@ -15,6 +15,7 @@ nav:
   - Docker: 05-Docker/README.md
   - Storage:
       - TrueNAS build and migration: 06-Storage/TrueNAS-Build-and-Migration.md
+      - Backup and surveillance quotas: 06-Storage/TrueNAS-Backup-and-Surveillance-Quotas.md
       - Original USB RAID storage: 06-Storage/README.md
   - Media stack: 07-Media-Stack/README.md
   - Monitoring: 08-Monitoring/README.md
