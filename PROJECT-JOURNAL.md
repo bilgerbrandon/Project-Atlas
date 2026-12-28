@@ -2,6 +2,33 @@
 
 This journal records meaningful changes, problems, solutions, and decisions. Detailed implementation instructions belong in the phase documentation.
 
+## 2026-12-27 — Backup capacity and surveillance preparation
+
+### Completed
+
+- Established a baseline on the separate TrueNAS backup pool: 68.0 GiB used and 1.69 TiB available.
+- Applied 400 GiB and 150 GiB dataset quotas to Immich and Proxmox backups, respectively.
+- Created a camera recording dataset with a 1,000 GiB quota, leaving approximately 250 GiB of estimated pool headroom at full quotas.
+- Verified quota properties, ONLINE pool status, zero read/write/checksum errors, and no known data errors. The most recent reported scrub completed without repairs or errors.
+
+### Problem and resolution
+
+The backup datasets previously had no quotas. A future continuous recorder could compete with backup workloads for the same storage. I addressed this with independently capped ZFS datasets rather than resizing disk partitions. No existing backup data or mount paths were changed.
+
+### Lessons learned
+
+Quota limits do not reserve capacity, remove old recordings, or provide disk-failure isolation. The dedicated backup pool contains one disk; independent copies, retention rules, and storage monitoring remain important.
+
+### Next milestone
+
+- Connect the camera recording service to the new dataset with restricted permissions and verify recording, playback, and retention.
+- Verify scheduled backups succeed under the new quotas.
+- Continue the tablet mount fit tests for the planned Home Assistant dashboard; final fabrication and installation are pending.
+
+[Backup and surveillance quota runbook](Documents/06-Storage/TrueNAS-Backup-and-Surveillance-Quotas.md)
+
+---
+
 ## 2026-07-24 — RAID 5 Storage Online
 
 ### Completed
