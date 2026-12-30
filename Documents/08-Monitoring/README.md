@@ -4,6 +4,13 @@
 
 Provide useful visibility into host health, storage, containers, service uptime, logs, and security events.
 
+## Completed milestones — 2026-12-29
+
+- [Atlas Home wall dashboard](Atlas-Home-Wall-Dashboard.md): 3D-printed wall mount, local live doorbell stream, weather, lighting, entertainment controls, and fullscreen tablet presentation.
+- [Doorbell tablet automation](Atlas-Doorbell-Tablet-Automation.md): physical doorbell press opens the enlarged camera feed on the registered tablet and closes automatically after 30 seconds. Native Reolink phone alert confirmed.
+
+Permanent camera installation, recording, retention, mobile dashboard, and long-duration stability are still in progress. The wall tablet is a display and control surface, not a substitute for validated surveillance recording.
+
 ## Planned Components
 
 - Wazuh

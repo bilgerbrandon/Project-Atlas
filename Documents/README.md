@@ -11,7 +11,7 @@ Start with the [portfolio overview](https://github.com/bilgerbrandon/Project-Atl
 | Containers | [Docker platform and verification](05-Docker/README.md) |
 | Storage | [TrueNAS build and migration](06-Storage/TrueNAS-Build-and-Migration.md) · [Backup and surveillance quotas](06-Storage/TrueNAS-Backup-and-Surveillance-Quotas.md) · [Original USB RAID build](06-Storage/README.md) · [Mount and VM recovery](06-Storage/Storage-Recovery.md) |
 | Media | [Deployed media stack](07-Media-Stack/README.md) · [Troubleshooting](07-Media-Stack/Troubleshooting.md) |
-| Monitoring | [Planned monitoring and security](08-Monitoring/README.md) |
+| Monitoring | [Monitoring and security](08-Monitoring/README.md) · [Atlas Home wall dashboard](08-Monitoring/Atlas-Home-Wall-Dashboard.md) · [Doorbell tablet automation](08-Monitoring/Atlas-Doorbell-Tablet-Automation.md) |
 | Rack fabrication | [Additive manufacturing](09-Additive-Manufacturing/README.md) |
 | Retrospectives | [Lessons learned](10-Lessons-Learned/README.md) · [Sprint 1](10-Lessons-Learned/Sprint-01.md) |
 

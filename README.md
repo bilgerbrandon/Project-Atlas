@@ -20,6 +20,7 @@ I built and documented a Proxmox homelab that runs Docker services in an Ubuntu 
 | Original storage | Initialized a four-drive hardware RAID 5 array, created ext4 directory storage in Proxmox, and shared a directory with the VM via VirtIOFS. | Linux reported 10.92 TiB at the enclosure layer; Proxmox reported the directory storage active after recovery. |
 | Containers | Deployed Docker management tools (Portainer, Homepage, and Dozzle) and a Compose-based media stack headed by Jellyfin. | Checked the Docker service and container state; configured Jellyfin libraries and a consistent data path across the media services. |
 | Remote administration | Set up Tailscale, SSH, and VS Code Remote SSH for day-to-day management. | Verified VS Code Remote SSH into the Ubuntu VM. |
+| Smart home and security | Built a 3D-printed wall tablet enclosure, a single-screen Home Assistant dashboard, and a PoE doorbell-triggered camera popup. | Verified tablet fit, fullscreen presentation, live doorbell stream, physical doorbell-triggered popup, and automatic 30-second return. [Dashboard](Documents/08-Monitoring/Atlas-Home-Wall-Dashboard.md) · [Automation](Documents/08-Monitoring/Atlas-Doorbell-Tablet-Automation.md) |
 
 ## Architecture
 
@@ -47,7 +48,7 @@ flowchart LR
 ## In progress
 
 - Expand PoE networking and integrate camera recording with the dedicated TrueNAS dataset; validate retention, permissions, and playback before marking the surveillance service complete.
-- Prototype a 3D-printed tablet mount for a Home Assistant dashboard; fit-test printing has started, but final fit and installation are not yet verified.
+- Complete the permanent doorbell and additional camera installation; expand the wall dashboard with exterior cameras and build a separate mobile dashboard for interior and exterior cameras. Test charging, restart recovery, and extended streaming. The thermostat integration remains pending.
 
 ## What worked well and what I'd improve
 
@@ -63,6 +64,7 @@ flowchart LR
 | [Planning](Documents/01-Planning/README.md) · [Hardware inventory](Documents/02-Hardware/Hardware-Inventory.md) | Scope, platform choices, and hardware roles |
 | [Proxmox](Documents/04-Proxmox/README.md) · [Docker](Documents/05-Docker/README.md) | Host, VM, management services, and verification commands |
 | [TrueNAS storage](Documents/06-Storage/TrueNAS-Build-and-Migration.md) · [Backup and camera quotas](Documents/06-Storage/TrueNAS-Backup-and-Surveillance-Quotas.md) · [Media deployment](Documents/07-Media-Stack/README.md) | Storage checks, service layout, and implementation notes |
+| [Atlas Home wall dashboard](Documents/08-Monitoring/Atlas-Home-Wall-Dashboard.md) · [Doorbell tablet automation](Documents/08-Monitoring/Atlas-Doorbell-Tablet-Automation.md) | Local camera streaming, tablet mounting, dashboard design, fullscreen kiosk presentation, and doorbell automations |
 | [Sprint 1 retrospective](Documents/10-Lessons-Learned/Sprint-01.md) · [Project journal](PROJECT-JOURNAL.md) | Decisions, setbacks, and changes over time |
 | [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) | Planning history and completed changes. The changelog records Sprint 2 work beyond the original roadmap snapshot. |
 

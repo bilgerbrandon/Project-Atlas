@@ -6,6 +6,8 @@ All notable changes to Project Atlas are documented here.
 
 ### Added
 
+- [Atlas Home wall dashboard](Documents/08-Monitoring/Atlas-Home-Wall-Dashboard.md): installed 3D-printed enclosure, verified local live Reolink preview, clock, weather, smart home controls and tablet fullscreen presentation (2026-12-29).
+- [Doorbell tablet automation](Documents/08-Monitoring/Atlas-Doorbell-Tablet-Automation.md): verified 30-second enlarged live camera popup triggered by physical doorbell press; native Reolink mobile alert confirmed (2026-12-29).
 - [TrueNAS backup and surveillance quota runbook](Documents/06-Storage/TrueNAS-Backup-and-Surveillance-Quotas.md): 400 GiB Immich backups, 150 GiB Proxmox backups, and a 1,000 GiB camera dataset; quota settings and pool health verified (2026-12-27).
 - [Dedicated TrueNAS build and migration](Documents/06-Storage/TrueNAS-Build-and-Migration.md), including the storage cutover, backup verification, and cooling fix.
 
@@ -26,7 +28,7 @@ All notable changes to Project Atlas are documented here.
 ### In progress
 
 - PoE surveillance integration with the camera dataset; recorder, retention, and playback verification pending.
-- Home Assistant tablet mount prototype; fit-test printing started, final fit not yet verified.
+- Home Assistant: separate Atlas Mobile dashboard (Step 73), remaining camera installation, thermostat integration and long-duration tablet stability tests pending.
 
 ## [0.2.0] — 2026-07-24
 

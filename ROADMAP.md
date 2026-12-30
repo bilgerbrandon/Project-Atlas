@@ -120,6 +120,11 @@ This roadmap keeps the build organized into clear, reviewable phases. A phase is
 - [ ] MFA review
 - [ ] Vulnerability scanning
 - [ ] Alerting workflow
+- [x] Install and verify Atlas Home wall dashboard
+- [x] Bench-test local Reolink doorbell preview and doorbell-triggered tablet popup
+- [ ] Complete exterior and interior camera installation and validate recording, playback, and retention
+- [ ] Create separate Atlas Mobile dashboard (Step 73)
+- [ ] Verify thermostat integration, tablet charging and extended uptime
 
 ## Phase 9 — Automation
 

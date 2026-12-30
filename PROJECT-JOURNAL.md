@@ -2,6 +2,35 @@
 
 This journal records meaningful changes, problems, solutions, and decisions. Detailed implementation instructions belong in the phase documentation.
 
+## 2026-12-29 — Atlas Home wall dashboard and doorbell automation
+
+### Completed
+
+- Fit-tested the PLA tablet enclosure and verified it installed on the wall.
+- Initialized and bench-tested the Reolink PoE doorbell and integrated its live stream, visitor sensor and person detection into Home Assistant.
+- Verified existing go2rtc process, listener and local client connectivity; camera responsiveness improved in the local browser.
+- Built and styled a single-page dashboard with clock, weather, lighting, media and TV volume controls. Verified fullscreen tablet presentation using Fully Kiosk, Card Mod and Kiosk Mode from Marketplace.
+- Registered the tablet with Browser Mod, tested a targeted fullscreen camera popup, and verified that pressing the doorbell displays the feed and restores the dashboard after 30 seconds.
+- Confirmed the native Reolink phone alert. A separate Home Assistant test push arrived with delay; the automated Home Assistant phone push was not independently verified.
+
+### Problems and resolutions
+
+The initial macOS camera view had substantial delay; checked existing streaming services and used a local browser instead of changing server port mappings. The native clock did not display its time on the tablet, so replaced it with a styled Markdown template. The regular tablet user could not directly register its browser, so used administrator-controlled Browser Mod registration without elevating the tablet account.
+
+### Lessons learned
+
+Separate camera recording from dashboard acceptance; test a popup manually on the intended browser before connecting it to a sensor trigger. Preserve a non-admin tablet login and avoid duplicate phone notification paths.
+
+### Next milestone — resume December 30, 2026
+
+- **Step 73:** Create Atlas Mobile, a separate mobile dashboard from scratch with a phone icon and interior/exterior camera controls. Atlas Home remains an exterior-camera and household-control panel. This step has not started.
+- Finish permanent camera installation, validate local recording and retention with the camera dataset, and test extended tablet uptime and power behavior.
+- Resume Nest enrollment when the registration fee is affordable; thermostat integration is not complete.
+
+[Wall dashboard runbook](Documents/08-Monitoring/Atlas-Home-Wall-Dashboard.md) · [Doorbell automation runbook](Documents/08-Monitoring/Atlas-Doorbell-Tablet-Automation.md)
+
+---
+
 ## 2026-12-27 — Backup capacity and surveillance preparation
 
 ### Completed

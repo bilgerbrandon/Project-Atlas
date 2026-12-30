@@ -18,7 +18,10 @@ nav:
       - Backup and surveillance quotas: 06-Storage/TrueNAS-Backup-and-Surveillance-Quotas.md
       - Original USB RAID storage: 06-Storage/README.md
   - Media stack: 07-Media-Stack/README.md
-  - Monitoring: 08-Monitoring/README.md
+  - Monitoring:
+      - Overview: 08-Monitoring/README.md
+      - Atlas Home wall dashboard: 08-Monitoring/Atlas-Home-Wall-Dashboard.md
+      - Doorbell tablet automation: 08-Monitoring/Atlas-Doorbell-Tablet-Automation.md
   - Rack fabrication: 09-Additive-Manufacturing/README.md
   - Lessons learned: 10-Lessons-Learned/README.md
 markdown_extensions:
