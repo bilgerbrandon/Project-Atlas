@@ -7,7 +7,7 @@ Start with the [portfolio overview](https://github.com/bilgerbrandon/Project-Atl
 | Planning | [Scope and standards](01-Planning/README.md) · [Sprint 2 architecture](01-Planning/Atchitecture-Overview.md) |
 | Hardware | [Platform overview](02-Hardware/README.md) · [Inventory](02-Hardware/Hardware-Inventory.md) |
 | Networking | [Network design](03-Network/README.md) · [VLAN plan](03-Network/VLANs.md) |
-| Virtualization | [Proxmox host](04-Proxmox/README.md) · [Ubuntu VM](04-Proxmox/Virtual-Machines.md) |
+| Virtualization | [Proxmox host](04-Proxmox/README.md) · [Three-node cluster deployment](04-Proxmox/OptiPlex-7040-Cluster-Expansion.md) · [Ubuntu VM](04-Proxmox/Virtual-Machines.md) |
 | Containers | [Docker platform and verification](05-Docker/README.md) |
 | Storage | [TrueNAS build and migration](06-Storage/TrueNAS-Build-and-Migration.md) · [Backup and surveillance quotas](06-Storage/TrueNAS-Backup-and-Surveillance-Quotas.md) · [Original USB RAID build](06-Storage/README.md) · [Mount and VM recovery](06-Storage/Storage-Recovery.md) |
 | Media | [Deployed media stack](07-Media-Stack/README.md) · [Troubleshooting](07-Media-Stack/Troubleshooting.md) |

@@ -3,7 +3,7 @@
 
 ## Project Atlas Hardware
 
-Last Updated: July 2026
+Original inventory: July 2026 · Cluster update: December 30, 2026
 
 ---
 
@@ -21,9 +21,9 @@ Last Updated: July 2026
 
 ---
 
-# Storage
+# Historical Storage
 
-## Mediasonic ProRAID
+## Mediasonic ProRAID (retired media design)
 
 | Component | Specification |
 |-----------|---------------|
@@ -80,8 +80,16 @@ Purpose:
 
 # Future Hardware
 
-- Dell OptiPlex 7070
-- Dell OptiPlex 7040
 - Rack UPS
 - Patch Panel
 - Wazuh Server
+
+## Active cluster additions — December 30, 2026
+
+| Hardware | Verified role | Details |
+| --- | --- | --- |
+| Dell OptiPlex 7070 | Secondary / Immich VM | Proxmox VE 9.3.1; additional CPU/RAM inventory not rechecked |
+| Dell OptiPlex 7040 | Lab / testing | i5-6500T, 4 logical CPUs, VT-x, 11 GiB usable RAM, 256 GB Samsung SSD |
+| Dedicated TrueNAS | Network storage and backups | Eight-bay NAS; see [build and migration](../06-Storage/TrueNAS-Build-and-Migration.md) |
+
+See [cluster runbook](../04-Proxmox/OptiPlex-7040-Cluster-Expansion.md) for verification.

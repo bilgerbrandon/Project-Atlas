@@ -2,6 +2,33 @@
 
 This journal records meaningful changes, problems, solutions, and decisions. Detailed implementation instructions belong in the phase documentation.
 
+## 2026-12-30 — OptiPlex 7040 and Enterprise-Lab cluster expansion
+
+### Completed
+
+- Installed Proxmox VE on the 7040, reserved its management address, configured no-subscription repositories, applied 242 available upgrades and rebooted into kernel 7.0.14-37-pve.
+- Verified all three hosts use Proxmox VE 9.3.1, synchronized clocks, and low-latency wired links (40/40 ICMP replies from the new node).
+- Created a fresh 22.00 GiB compressed VM 100 backup on TrueNAS, retained the previous archives, passed ZSTD stream verification, and saved a private cluster configuration archive.
+- Joined the empty 7040 to Enterprise-Lab. All three nodes independently reported three votes, quorum two, and healthy membership.
+- Resolved NFS access denied by adding only the new node to the authorized host list. All three nodes listed the same four backup archives.
+- Confirmed VM 100 and VM 200 running, 20 Docker containers up, four reporting healthy, and Jellyfin media listing accessible. Datto certificate fingerprint matched the join prompt on later comparison.
+
+### Problems and resolutions
+
+Datto became unreachable while equipment was being moved; a restart recovered connectivity and production storage, but the root cause remains unconfirmed. A candidate management address was occupied; DHCP reservation avoided a conflict. The installer keyboard was plugged into the wrong host; moving it resolved the input issue. The new node initially could not mount NFS because its address was absent from the export allowlist; adding only that host resolved it.
+
+### Lessons learned
+
+Quorum and workload failover are different capabilities. Check both cluster and NAS access control, confirm the shell before changes, independently verify certificates before trusting them, and validate services after maintenance. Compression integrity is not a restore test.
+
+### Next milestone
+
+Schedule backups and retention, refresh Immich backup and verify app data, test restores, investigate Datto connectivity, and review startup dependencies and historical storage entries. The Home Assistant dashboard and permanent camera installation remain separate workstreams.
+
+[Three-node cluster deployment](Documents/04-Proxmox/OptiPlex-7040-Cluster-Expansion.md) · [Current topology](diagrams/architecture.md)
+
+---
+
 ## 2026-12-29 — Atlas Home wall dashboard and doorbell automation
 
 ### Completed

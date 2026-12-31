@@ -2,8 +2,7 @@
 
 ## Highest Priority
 
-- [ ] Create final directory structure under `/mnt/pve/media`
-- [ ] Decide how the RAID storage will be presented to the Ubuntu Docker VM
+- [ ] Audit retired `/mnt/pve/media` storage entry; current Docker media uses TrueNAS via `/mnt/nas-restore` and VirtioFS
 - [ ] Establish Linux user, group, UID, GID, and permissions strategy
 - [ ] Capture storage milestone screenshots
 - [ ] Replace repository placeholders with real photos
@@ -25,9 +24,13 @@
 - [ ] Test VM restoration
 - [ ] Configure email or external alerts
 - [ ] Document storage roles
-- [ ] Add OptiPlex 7070 node
-- [ ] Add OptiPlex 7040 node
-- [ ] Research cluster quorum requirements
+- [x] Add OptiPlex 7070 node
+- [x] Add OptiPlex 7040 node
+- [x] Verify three-member cluster quorum
+- [ ] Refresh Immich VM and application backups
+- [ ] Investigate Datto connectivity and review VM 100 startup dependencies
+- [ ] Audit legacy media storage entry
+- [ ] Test 7040 backup writes and isolated restore
 
 ## Docker
 

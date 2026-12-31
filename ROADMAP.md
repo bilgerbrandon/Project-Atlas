@@ -55,9 +55,12 @@ This roadmap keeps the build organized into clear, reviewable phases. A phase is
 - [x] Configure remote administration
 - [ ] Apply final host naming convention
 - [ ] Configure scheduled backups
-- [ ] Add second Proxmox node
-- [ ] Add third Proxmox node
-- [ ] Evaluate cluster and quorum design
+- [x] Add second Proxmox node
+- [x] Add third Proxmox node
+- [x] Evaluate cluster and quorum design — three-member quorum independently verified; HA remains unconfigured
+- [ ] Perform controlled quorum resiliency test and isolated restore
+
+[Three-node cluster deployment](Documents/04-Proxmox/OptiPlex-7040-Cluster-Expansion.md)
 
 ## Phase 5 — Docker Platform
 
@@ -83,7 +86,10 @@ This roadmap keeps the build organized into clear, reviewable phases. A phase is
 - [x] Initialize four-drive RAID 5 array
 - [x] Verify 10.92 TiB in Proxmox
 - [x] Create `media` directory storage
-- [x] Mount storage at `/mnt/pve/media`
+- [x] Mount storage at `/mnt/pve/media` (historical USB RAID design; retired)
+- [x] Migrate media to TrueNAS NFS via Datto and VirtioFS
+- [x] Verify shared NFS backup access on all three cluster nodes
+- [ ] Audit inactive legacy media storage entry
 - [ ] Create media and download directory structure
 - [ ] Define permissions and ownership model
 - [ ] Present storage safely to the Docker VM
