@@ -61,3 +61,21 @@ Destination: `Documents/06-Storage/Photos/`
 - [ ] `10-proxmox-nfs-backup-check.png`: NFS storage active and the create/delete test passed. Hide IPs and host-specific identifiers.
 - [ ] `11-truenas-drive-temperature-before-after.png`: cooldown readings with timestamps and all drives visible. Hide device serials and unrelated dashboard content.
 - [ ] `12-immich-isolated-restore-check.png`: restored guest responding and local files present. Hide account names, library content, and secrets.
+
+## Three-node Proxmox expansion
+
+Store sanitized evidence under `Documents/04-Proxmox/Photos/`. These are capture targets, not assertions that files already exist. Use two-digit lowercase filenames, per the documentation standard.
+
+| File | Evidence |
+| --- | --- |
+| `06-7040-installer-summary.png` | Selected SSD and ext4 configuration; crop network fields |
+| `07-7040-node-summary.png` | Updated version, hardware and uptime |
+| `08-7040-kernel-verification.png` | New kernel and zero failed units |
+| `09-cluster-three-node-overview.png` | All three online nodes |
+| `10-cluster-quorum-verification.png` | Three votes, quorum two; mask membership addresses |
+| `11-cluster-backup-inventory.png` | Fresh VM 100 archive and retained archives |
+| `12-7040-nfs-storage.png` | Active shared storage and NFS version; mask addresses |
+| `13-cluster-production-vms.png` | VM 100 and VM 200 running |
+| `14-cluster-docker-verification.png` | Container states only; no private media filenames |
+
+Do not publish raw installer, router, NFS access-list or certificate screenshots. Capture clean evidence or irreversibly redact it, then review the exported pixels and metadata. Keep raw evidence offline.

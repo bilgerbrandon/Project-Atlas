@@ -6,6 +6,8 @@ All notable changes to Project Atlas are documented here.
 
 ### Added
 
+- [Three-node cluster deployment](Documents/04-Proxmox/OptiPlex-7040-Cluster-Expansion.md): installed and updated the OptiPlex 7040 and expanded Enterprise-Lab to three nodes; verified quorum, shared NFS access, production guests and a new compression-tested VM backup (2026-12-30).
+
 - [Atlas Home wall dashboard](Documents/08-Monitoring/Atlas-Home-Wall-Dashboard.md): installed 3D-printed enclosure, verified local live Reolink preview, clock, weather, smart home controls and tablet fullscreen presentation (2026-12-29).
 - [Doorbell tablet automation](Documents/08-Monitoring/Atlas-Doorbell-Tablet-Automation.md): verified 30-second enlarged live camera popup triggered by physical doorbell press; native Reolink mobile alert confirmed (2026-12-29).
 - [TrueNAS backup and surveillance quota runbook](Documents/06-Storage/TrueNAS-Backup-and-Surveillance-Quotas.md): 400 GiB Immich backups, 150 GiB Proxmox backups, and a 1,000 GiB camera dataset; quota settings and pool health verified (2026-12-27).
@@ -21,9 +23,15 @@ All notable changes to Project Atlas are documented here.
 
 ### Changed
 
+- Updated the logical topology and storage diagrams to distinguish the current TrueNAS-backed three-node design from the original USB RAID build.
+
 - Repository organization now follows a phased case-study format
 - Photos are stored with the phase where they are used
 - Project journal uses a consistent milestone format
+
+### Fixed
+
+- Resolved NFS access denied for the new node by extending the backup export host allowlist without widening access to the LAN.
 
 ### In progress
 
